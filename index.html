@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>玩翻局 · 对局模拟</title><link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="skin.css">
+<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="human.css">
+<link rel="stylesheet" href="lib/stats.css">
+<link rel="stylesheet" href="match.css">
+<link rel="stylesheet" href="tutorial.css">
+<link rel="stylesheet" href="loading.css"></head>
+<body>
+<div id="splash" role="status" aria-label="玩翻局正在加载">
+ <div class="emblem"><img src="loading-emblem.png" fetchpriority="high" alt=""></div>
+ <strong>玩翻局</strong>
+ <span lang="en">FLIP THE TABLE</span>
+ <div class="loadingLine" aria-hidden="true"></div>
+</div>
+<header class="topbar">
+<div class="brand"><span class="brandArt" aria-hidden="true"></span><b>玩翻局</b><small>FLIP THE TABLE</small></div>
+<div id="phaseTop"><div class="roundBox"><span id="face">1</span><div><b id="round"></b><small id="due"></small></div></div><div id="who" aria-live="polite"></div></div>
+<nav>
+<div class="musicControl">
+<button id="musicToggle" aria-label="背景音乐" aria-describedby="musicCredit" aria-pressed="true">
+<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M2 12Q7 1.2 12 12T22 12"/>
+</svg></button>
+<div id="musicCredit" role="tooltip">背景音乐由 AI 生成</div>
+</div>
+<button id="help" title="规则玩法" aria-label="规则玩法"><i data-icon="help"></i><span>玩法</span></button><button id="dataBtn"><i data-icon="chart"></i>数据</button></nav></header>
+<audio id="bgm" src="star-sway-loop.mp3" preload="auto" autoplay loop></audio>
+<main id="arena">
+<div id="tabletop">
+<section class="player" id="p0"></section>
+<section id="board" aria-label="六张棋盘牌"></section>
+<section class="player" id="p1"></section>
+</div>
+<div id="playArea">
+<div id="countdown" hidden></div>
+<div id="prompt" aria-live="polite"></div>
+<div id="choices" hidden></div>
+<div class="dock">
+<button id="reset" title="重新开局"><i data-icon="reset"></i>新对局</button>
+<button id="play" class="primary"></button>
+<button id="previous" aria-label="上一步" title="上一步" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>上一步</span></button>
+<button id="step" data-paired="true" aria-label="下一步" title="下一步"><span>下一步</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="undo" title="撤销最近一次真人行动" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10c5 0 7 3 7 8v1"/></svg>悔棋</button>
+<label class="speed"><i data-icon="speed"></i><select id="speed" aria-label="播放速度"><option value="2200">0.5×</option><option value="1100" selected>1×</option><option value="550">2×</option><option value="185">6×</option><option value="20">极速</option><option value="-1">按思考时间</option></select></label>
+<button id="settings" aria-label="对局设置" title="对局设置"><i data-icon="settings"></i><span>设置</span></button>
+</div></div>
+</main>
+<div id="cardMenu" role="group" aria-label="选择行动" hidden>
+ <button id="actFlip" aria-label="翻转"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="1.8"/><path d="M5 9C.5 10 0 14 7 15.5S23 15 22 12Q22 10 19 9M12 13l-3 3 3 2.8"/></svg><b>翻转</b><small></small></button>
+ <button id="actPlace" aria-label="放置"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M7.5 12h9M12 7.5v9"/></svg><b>放置</b><small></small></button>
+ <button id="actMove" aria-label="移动"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8.5 5.5 12 2l3.5 3.5M18.5 8.5 22 12l-3.5 3.5M8.5 18.5 12 22l3.5-3.5M5.5 8.5 2 12l3.5 3.5"/></svg><b>移动</b><small></small></button>
+</div>
+<main id="dataPage" hidden><div class="dataHead"><div><h1>对局数据</h1><div id="dbNote"></div></div><div class="btns"><button id="backup">备份记录</button><button id="restore">导入记录</button><input id="upload" type="file" accept=".json" hidden><button id="batchBtn" class="primary"><i data-icon="play"></i>批量模拟</button></div></div>
+<div id="batchStatus" hidden><span id="batchText"></span><progress id="progress"></progress><button id="cancelBatch">停止模拟</button></div>
+<div class="stats" id="stats"></div></main>
+<dialog id="modal"><div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="lib/engine.js"></script>
+<script src="lib/stats.js"></script>
+<script src="lib/session.js"></script>
+<script src="art.js"></script>
+<script src="samples.js"></script>
+<script src="human.js"></script>
+<script src="match.js"></script>
+<script src="tutorial.js"></script>
+<script src="app.js"></script>
+</body></html>

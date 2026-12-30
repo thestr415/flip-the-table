@@ -1,0 +1,63 @@
+body,body:has(#arena:not([hidden])){background:#fff;color:#121d35}
+body:has(#arena:not([hidden])){--a:#b0842d;--b:#0738b0;--line:#dbe2ee;--muted:#52617a}
+.topbar{background:#fff;color:#121d35;border-bottom:1px solid #dbe2ee}
+.brandArt{display:block;width:48px;height:44px;background:center/155% auto no-repeat;clip-path:circle(46%);border-radius:50%}
+.brand b{font-family:"Songti SC",STSong,SimSun,serif;color:#101e39}
+.brand small{color:#825f1b;font:12px Georgia,serif;letter-spacing:.18em;border-color:#d2dcec}
+.topbar nav button{color:#17243b}.topbar nav button:hover{background:#eff4ff}
+.topbar #dataBtn,.dock .primary{background:#0738b0;color:white}
+.topbar #dataBtn:hover,.dock .primary:hover:not(:disabled){background:#164eda}
+#musicToggle{position:relative;isolation:isolate;overflow:hidden;padding:0;width:36px;height:36px;border-radius:50%;background:#edf1f8;color:#13223d;justify-content:center;transition:color .18s,transform .18s}
+#musicToggle::before{content:"";position:absolute;inset:0;background:#073bcf;border-radius:50%;transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.7,.25,1);z-index:-1}
+#modal #dataBtn,.topbar #musicToggle:is(:hover,:focus-visible,:active){color:white}
+#musicToggle:is(:hover,:focus-visible,:active)::before{transform:translateY(0)}
+#musicToggle:active{transform:scale(.92)}
+.musicControl{position:relative;flex:none;z-index:3}
+#musicCredit{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(5px,-50%);color:#4b5059;font:500 12px/1.4 system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s}
+#musicToggle:is(:hover,:focus-visible) + #musicCredit{opacity:1;visibility:visible;transform:translate(0,-50%)}
+@media(max-width:700px){#musicCredit{right:auto;left:50%;top:calc(100% + 6px);transform:translate(-50%,-3px)}#musicToggle:is(:hover,:focus-visible) + #musicCredit{transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){#musicCredit{transition:none}}
+#musicToggle svg{display:block;width:19px;height:19px;margin:auto}
+@media(prefers-reduced-motion:reduce){#musicToggle,#musicToggle::before{transition:none}}
+@media(max-width:340px){.topbar #help span{display:none}.topbar .brand{gap:6px}}
+.musicSetting{display:flex;gap:12px;align-items:center;margin:20px 0;white-space:nowrap}
+#musicVolume{flex:1;min-width:0;width:auto;padding:0;accent-color:#0738b0;cursor:pointer}
+.musicSetting output{min-width:4ch;text-align:right}
+#face{width:84px;height:60px;background:center/100% 100% no-repeat;outline:none;border-radius:0}
+#who{border-color:#d2dcec}#who:before{border-radius:1px}
+.roundBox small{color:#805f1e}
+#board:before{display:none}
+.links circle,.links path[stroke]{stroke:#d5dfed}
+.links path[fill]{fill:#b28a39}
+.links line[stroke="#d9bf79"]{stroke:#be9b52}
+.tile{background:#000 center/100% 100% no-repeat!important;border-radius:2px;box-shadow:0 1px 3px #15274a20,0 4px 13px #15274a16}
+.tile.hit{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--tone),0 4px 14px #15274a24}
+.tile.allowed{outline:2px solid var(--tone);outline-offset:3px}
+.tile.allowed:hover{box-shadow:0 0 0 3px var(--tone)}
+.tile.picked{outline:3px solid var(--tone)}
+.slot,.slot:has(.stone){width:13.1%;left:43.45%;background:none;border:0;border-radius:0}
+.slot:empty:before,.track:before,.dot:empty:before,.stone:before{display:none}
+.stone,.stone.blue,.slot .stone,.slot.top .stone{border-radius:2px;border:1px solid white;box-shadow:0 0 0 1px #0b1630,0 2px 3px #0006;background:#dbc589;--rule:#96742c}
+.stone.blue,.slot .stone.blue,.slot.top .stone.blue{background:#0838b8;--rule:#6187f9}
+.stone:after{width:auto;height:auto;inset:7%;border-radius:0;border:1px solid var(--rule);opacity:1}
+.slot .stone,.slot.top .stone{width:100%}
+.seat small,.reserveLabel,#prompt{color:#43536b}
+.stylePick select,.dock,.dock button,.speed select,#choices button{color:#15253f;background:#fff;border-color:#ccd6e6}
+.stylePick select,.dock button,#choices button{border-radius:5px}
+.stylePick select:hover,.dock button:hover:not(:disabled),#choices button:hover:not(:disabled),#choices button.chosen{background:#edf3ff;border-color:#6884bd}
+.score,.player.on .score{background:transparent;padding:0;border:none;border-radius:0;box-shadow:none}
+.scoreHead{font-size:14px;color:#43536b}.scoreHead strong{color:#121d35;font-weight:500;font-size:17px}
+.track{aspect-ratio:2079/1489;background:center/100% 100% no-repeat;border:1px solid #193251;display:block;margin-top:8px}
+.player.on .track{outline:1px solid var(--tone);outline-offset:3px}
+.point{position:absolute;display:block;font-size:0;transform:translate(-50%,-50%);width:11.1%;aspect-ratio:1}
+.point:nth-child(1){left:61.27%;top:22.15%}.point:nth-child(2){left:79.29%;top:39.68%}.point:nth-child(3){left:61.27%;top:58.74%}.point:nth-child(4){left:79.29%;top:77.2%}
+.dot,.point:last-child .dot{height:100%;width:100%;background:none;border:none;outline:none}
+.dot .stone{font-size:clamp(10px,1vw,15px)}
+.pocket,.pocket:has(.stone){border-radius:2px;background:#f6f8fc;border-color:#a7b6ce}
+.pocket:has(.stone){border:none}.pocket{width:clamp(25px,2.6vw,36px)}
+.dock{border-radius:10px}.speed svg{color:#875f12}
+#prompt{letter-spacing:.035em}
+#modal{color:#162434}#modal button:not(.primary){color:#172434}#modal .form select{background:#fff}
+@media(max-width:1000px){#face{width:66px;height:47px}.pocket{width:27px}}
+@media(max-width:750px) and (orientation:portrait){#face{width:50px;height:36px}.brandArt{width:36px;height:30px}.track{width:min(100%,17svh);margin:7px auto 3px}.scoreHead{display:flex;font-size:11px}.scoreHead strong{font-size:13px}.pocket{width:17px}.seat small{font-size:11px}}
+@media(orientation:landscape) and (max-height:660px){#face{width:54px;height:39px}.brandArt{width:32px;height:32px}.pocket{width:20px}.reserve{grid-template-columns:repeat(6,1fr);gap:4px}.track{max-width: min(100%,40svh);margin:auto}.scoreHead{display:flex;font-size:11px;margin-bottom:3px}.scoreHead strong{font-size:13px}}

@@ -1,0 +1,134 @@
+#modal.matchSetup{max-width:min(492px,94vw);padding:24px 26px 26px;border-color:#d8e1f3;border-radius:16px;box-shadow:0 20px 68px #172a5226}
+#modal.matchSetup::backdrop{background:#f3f7ffd6;backdrop-filter:blur(5px)}
+#modal.matchSetup:not(.guided){--bar:86px;top:var(--bar);max-height:calc(100dvh - var(--bar) - 24px)}
+#modal>.topbar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:5}
+#modal>.topbar #phaseTop{display:none}
+@media(max-width:1000px){#modal.matchSetup:not(.guided){--bar:74px}}
+@media(max-width:750px) and (orientation:portrait){#modal.matchSetup:not(.guided){--bar:60px}}
+@media(orientation:landscape) and (max-height:660px){#modal.matchSetup:not(.guided){--bar:54px}}
+.matchSetup .dialogHead{position:relative;justify-content:center;margin-bottom:22px}
+.matchSetup .dialogHead h2{text-align:center;font-size:22px;letter-spacing:.05em}
+.matchSetup .dialogHead h2:before{content:'玩翻局  /  FLIP THE TABLE';display:block;color:#855c14;letter-spacing:.2em;font:600 11px/1.5 Georgia,serif;letter-spacing:.16em;margin-bottom:7px}
+.matchSetup #close{position:absolute;right:-7px;top:-12px}
+#newForm{gap:16px}
+#newForm h3{font-size:15px;margin:0 0 9px}
+#newForm .modeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#newForm .modeGrid button{padding:16px 0 13px;flex-direction:column;gap:5px;min-width:0;border:1px solid #d6deeb;border-radius:10px}
+#newForm .modeGrid button span{display:flex;gap:5px;align-items:center;margin-bottom:4px}
+#newForm .modeGrid svg{width:26px;height:26px;fill:none;stroke:#977027;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#newForm .modeGrid svg+svg{stroke:#1649bc}
+#newForm .modeGrid button b{font-size:18px}
+#newForm .modeGrid button small{font-weight:400;color:#56647a;font-size:12px}
+#modal #newForm button[aria-pressed=true]{color:#0738b0;border-color:#164ad3;background:#f2f6ff;box-shadow:inset 0 0 0 .5px #164ad3}
+#newForm .levels button{padding:8px 4px;font-size:15px}
+#modalBody #levelHint{line-height:1.5;margin:8px 0 14px;font-size:13px!important}
+#newForm .row{gap:11px}
+#newForm input,#newForm select{font-size:14px;min-height:40px;border-color:#d6deeb;min-width:0;border-radius:7px;padding:8px 10px}
+#newForm .row label{min-width:0}
+#newForm .styleField,#avaOptions>label{margin-top:10px}
+#newForm #layoutOptions{border-top:1px solid #e3e8f0;padding-top:13px}
+#newForm .seedRow{display:flex;gap:8px}
+#newForm .seedRow button{padding:6px 13px;border-radius:7px}
+#newForm #start{font-size:16px;background:#0738b0;border-color:#0738b0;min-height:45px;border-radius:8px}
+#newForm #start:hover:not(:disabled){background:#184bd3}
+#start:disabled{cursor:default}
+.seatLabel{margin:12px 0 22px;font-size:14px;color:#546782}
+#countdown{font-size:14px;color:#244782;margin:0 auto 7px;width:max-content;padding:0 2px 5px;font-variant-numeric:tabular-nums;background:linear-gradient(to right,#2153ca var(--remaining),#d8e2f6 var(--remaining)) bottom/100% 2px no-repeat}
+#playArea.live-match #previous span{display:inline}
+#playArea.live-match .dock #undo:enabled{color:#1d3e82}
+.confirmRow{display:flex;gap:10px;margin-top:20px}
+.confirmRow button{flex:1}
+.undoSummary{padding:13px 15px;background:#f2f6fd;border-radius:8px;color:#234376}
+.undoSummary p{margin:3px 0 0}
+@media(max-width:750px),(max-height:640px){
+ #modal.matchSetup{padding:16px 14px 17px}
+ #newForm{gap:12px}
+ .matchSetup .dialogHead{margin-bottom:14px}
+ .matchSetup .dialogHead h2{font-size:19px}
+ #newForm .modeGrid{gap:6px}
+ #newForm .modeGrid button{padding:10px 0;gap:2px}
+ #newForm .modeGrid button b{font-size:16px}
+ #newForm .modeGrid button small{font-size:11px}
+ #newForm .modeGrid svg{width:21px;height:21px}
+ #newForm .levels button{padding:6px}
+ #modalBody #levelHint{font-size:12px!important}
+ .seatLabel{margin:4px 0 7px;font-size:12px}
+ #countdown{font-size:12px;margin-bottom:3px}
+ #playArea.live-match .dock button{padding-inline:7px}
+}
+@media(max-width:380px){#playArea.live-match .dock #previous span{display:none}#newForm .seedRow button{padding-inline:9px}}
+
+#board .tile.turning{background:transparent!important;outline:none;box-shadow:none;transition:none;z-index:3}
+.turnLayer,.turnLayer>span{display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.turnLayer{transform-style:preserve-3d;will-change:transform}
+.turnLayer>span{background:#000 center/100% 100% no-repeat;backface-visibility:hidden;box-shadow:0 5px 15px #132c5424}
+.turnLayer>span:first-child{transform:rotateY(0)}
+.turnLayer>span:last-child{transform:rotateY(180deg)}
+.turning>.pile{z-index:1}
+#playArea .dock #previous span,#playArea .dock #step span{display:inline}
+#playArea .dock :is(#previous,#step){gap:3px;padding-inline:10px}
+#playArea .dock #undo{margin-left:6px;position:relative}
+#undo:before{content:'';position:absolute;left:-5px;top:18%;height:64%;border-left:1px solid #aebed5}
+@media(max-width:750px){
+ #playArea .dock :is(#previous,#step){gap:1px;padding-inline:5px}
+ #playArea .dock :is(#previous,#step) svg{width:14px}
+ #playArea:not(.live-match) .dock :is(#reset,#play) svg{display:none}
+}
+@media(max-width:430px){
+ #playArea:not(.live-match) .dock :is(#previous,#step) svg{display:none}
+ #playArea .dock button{font-size:12px;padding-inline:5px}
+ #playArea .dock .speed select{max-width:52px}
+}
+@media(max-width:360px){
+ #playArea .dock :is(#previous,#step,#undo) svg{display:none}
+ #playArea .dock button,#playArea.live-match .dock button{padding-inline:4px}
+ #playArea .dock .speed{padding-inline:1px}
+ #playArea .dock .speed select{max-width:44px}
+}
+
+/* The landscape round card uses the same cut size as the six portrait cards. */
+body:has(#arena:not([hidden])){--b:#00b4f2}
+.stone.blue,.slot .stone.blue,.slot.top .stone.blue{background:#00b4f2;--rule:#a5edff}
+#board #face{position:absolute;left:3.55%;top:0;width:26.89%;height:auto;aspect-ratio:88/63;box-shadow:0 3px 10px #16264228;pointer-events:none}
+.roundBox #due{display:block;font-size:clamp(11px,1vw,14px)}
+#phaseTop{gap:clamp(12px,2vw,30px)}
+#board .tile:is(.settling,.chooseSettle){
+ outline:3px solid var(--actor);outline-offset:3px;
+ box-shadow:0 0 0 3px white,0 0 0 9px color-mix(in srgb,var(--actor) 24%,transparent),0 5px 20px #17243444
+}
+#board .tile.chooseSettle{cursor:pointer;outline-style:dashed}
+#board .tile.chooseSettle:is(:hover,:focus-visible){outline-style:solid;outline-width:5px}
+.settleTag{position:absolute;left:50%;transform:translateX(-50%);bottom:8%;background:#fff;color:#142039;padding:.22em .58em;border-radius:2em;border:2px solid var(--actor);box-shadow:0 1px 6px #0006;font:bold clamp(10px,1.95cqw,16px)/1.35 system-ui;white-space:nowrap;pointer-events:none}
+.chooseSettle .settleTag{background:#fff7d3}
+#board .tile.settled{animation:resolved 1s both}
+.settled .settleTag{animation:fadeTag 1s both}
+@keyframes resolved{0%,64%{box-shadow:0 0 0 2px white,0 0 0 6px var(--actor),0 0 24px var(--actor)}}
+@keyframes fadeTag{0%,70%{opacity:1}100%{opacity:0}}
+#modal:has(#bookPage){width:min(96vw,1150px);max-width:none;padding:14px 18px;max-height:96dvh}
+#modal:has(#bookPage) .dialogHead{margin:0}
+.readerTools{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px auto 10px;font-size:14px}
+.readerTools a{color:#0738b0}
+#pageView{overflow:auto;max-height:calc(95dvh - 164px);background:#eff2f8}
+#bookPage{display:block;max-height:calc(95dvh - 164px);max-width:100%;height:auto;margin:auto;cursor:zoom-in}
+#bookPage.zoom{max-height:none;max-width:none;width:1550px;cursor:zoom-out}
+.ruleUpdate{font-size:13px;margin-top:10px;color:#44526a}
+@media(max-width:750px){
+ .readerTools{gap:6px;font-size:12px}
+ .readerTools button{font-size:12px;padding:5px}
+ #modal:has(#bookPage){padding:10px}
+ #phaseTop{gap:10px}
+ #who{padding-left:10px}
+ .roundBox #due{font-size:10px}
+ #board .tile:is(.settling,.chooseSettle){outline-offset:1px;outline-width:2px}
+}
+@media(orientation:landscape) and (max-height:480px){
+ #modal:has(#bookPage) .dialogHead{position:absolute;right:8px;top:5px}
+ #modal:has(#bookPage) h2{display:none}
+ #pageView,#bookPage{max-height:calc(95dvh - 76px)}
+}
+#beginner:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:9px 12px;background:#f2f6ff;color:#40536e;border-radius:9px;font:13px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+#beginner b{color:#153975}
+#beginner #tutorialOpen{flex:none;background:white;color:#0738b0;border:1px solid #c1d2f7;padding:6px 9px;font-size:13px}
+#beginner #tutorialOpen:hover:enabled{background:#e3ecff}
+@media(max-width:480px){#beginner:not([hidden]){padding:8px;font-size:12px}#beginner #tutorialOpen{padding:6px;font-size:12px}}
+.track .dot .scoreFlight{position:absolute;z-index:4;pointer-events:none}
