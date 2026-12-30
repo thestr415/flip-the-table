@@ -51,7 +51,7 @@
  <button id="actPlace" aria-label="放置"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M7.5 12h9M12 7.5v9"/></svg><b>放置</b><small></small></button>
  <button id="actMove" aria-label="移动"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8.5 5.5 12 2l3.5 3.5M18.5 8.5 22 12l-3.5 3.5M8.5 18.5 12 22l3.5-3.5M5.5 8.5 2 12l3.5 3.5"/></svg><b>移动</b><small></small></button>
 </div>
-<main id="dataPage" hidden><div class="dataHead"><div><h1>对局数据</h1><div id="dbNote"></div></div><div class="btns"><button id="backup">备份记录</button><button id="restore">导入记录</button><input id="upload" type="file" accept=".json" hidden><button id="batchBtn" class="primary"><i data-icon="play"></i>批量模拟</button></div></div>
+<main id="dataPage" hidden><div class="dataHead"><div><h1>对局数据</h1><div id="dbNote"></div></div><div class="btns"><button id="backup">导出全部 JSON</button><button id="restore">导入 JSON</button><input id="upload" type="file" accept=".json" hidden><button id="batchBtn" class="primary"><i data-icon="play"></i>批量模拟</button></div></div>
 <div id="batchStatus" hidden><span id="batchText"></span><progress id="progress"></progress><button id="cancelBatch">停止模拟</button></div>
 <div class="stats" id="stats"></div></main>
 <dialog id="modal"><div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="modalBody"></div></dialog>

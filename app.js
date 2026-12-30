@@ -137,7 +137,7 @@ function next(a){
  if(!resolving&&a.type==='flip')message+='，翻到 '+m.s.cards[a.at].pair[m.s.cards[a.at].side];
  log.push({round,actor:AB(p),action:resolving?'结算':a,events,seconds:sec,text:message,levels:[...m.s.levels]});
  selection='';route=[];ties=[];spent=0;
- if(m.end){stopMatch();undoPoint=null;if($('confirmUndo')&&$('modal').open)$('modal').close();if(!Tour.running)save([Stats.finish(m.tracker,m.s,m.end)])}
+ if(m.end){stopMatch();undoPoint=null;if($('confirmUndo')&&$('modal').open)$('modal').close();if(!Tour.running){m.record=Stats.finish(m.tracker,m.s,m.end);save([m.record])}}
  if(m.end&&!Tour.running)announceEnd(m);
  if(manualStep)pause();
  render();
@@ -265,7 +265,7 @@ function render(){
    note=stack.length===1?'点亮起的相邻牌，直接移动。':done?'核对落点后，点「确认移动」。':'请选择第 '+route.length+' 个落点，共 '+stack.length+' 步。';
   }else note='玩家 '+AB(p)+'，请点选要操作的牌。';
  }else if(ask.length){allowed=ask;note='玩家 '+AB(p)+'，请从圈出的同分牌中选择一张结算'}
- if(view.end){note=(view.end==='win'?'玩家 '+AB(s.winner)+' 获胜':endText[view.end]+'，未判胜负')+'　'+s.levels.join(' ∶ ')+'　·　'+message;choice('导出本局',exportLog)}
+ if(view.end){note=(view.end==='win'?'玩家 '+AB(s.winner)+' 获胜':endText[view.end]+'，未判胜负')+'　'+s.levels.join(' ∶ ')+'　·　'+message;if(m.record)choice('导出本局 JSON',exportLog)}
  $('choices').hidden=!$('choices').children.length;$('prompt').textContent=note;drawBoard(allowed,view);
  $('play').innerHTML=stage==='dealing'?icon('step')+'跳过动画':icon(playing?'pause':'play')+(view.end?'再来一局':playing?'暂停':started?'继续':'开始对局');
  $('step').disabled=!!view.end||stage==='dealing';
@@ -275,7 +275,7 @@ function render(){
  if(hand&&selection==='move')showRoute(s);
 
 }
-function exportLog(){download({config:cfg,steps:log,state:Game.observation(m.s),reason:m.end},'玩翻局-行动记录-'+cfg.seed+'.json')}
+function exportLog(){exportRecords([m.record],'本局-'+cfg.seed,{config:cfg,steps:log,state:Game.observation(m.s),reason:m.end})}
 $('play').onclick=()=>{
  if(stage==='dealing'){finishDeal(dealJob);return}
  if(liveMatch()){if(m.end)setup();return}
@@ -327,7 +327,9 @@ function showRecords(){
  $('dbNote').textContent=demo?'旧规则只读样本（不限连续翻转）· 布局 4–8，每个布局交换先后手共 42 局，每步按 15 秒估算。':(saveError?'当前为临时存储，请备份记录。':'保存在此浏览器，换设备或移动文件前请备份。')+' 共 '+records.length+' 局。';
  $('demo').textContent=demo?'回到我的记录':'查看 210 局样本';
  $('backup').hidden=$('restore').hidden=$('batchBtn').hidden=demo;
- Stats.render($('stats'),demo?examples:records);
+ $('backup').disabled=!records.length;
+ if(!demo)$('dbNote').textContent+=' 分享或换设备请导出 JSON，CSV 表格仅供查看。';
+ Stats.render($('stats'),demo?examples:records,demo?null:exportRecords);
 }
 let lobbyForm=null;
 $('dataBtn').onclick=async()=>{
@@ -340,9 +342,16 @@ $('dataBtn').onclick=async()=>{
  else if(lobbyForm){setup(lobbyForm);lobbyForm=null}
  else{render();schedule()}
 };
-$('backup').onclick=()=>download({format:'wanfanju-v3',records},'玩翻局-统计备份.json');
+function exportRecords(rows,label,extra={}){
+ if(!rows.length)return;
+ download({...extra,format:'wanfanju-v3',records:rows},'玩翻局-'+label+'-'+rows.length+'局-'+Date.now()+'.json');
+}
+$('backup').onclick=()=>exportRecords(records,'全部记录');
 $('restore').onclick=()=>$('upload').click();
-$('upload').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.format!=='wanfanju-v3'||!Array.isArray(data.records)||!data.records.every(Stats.valid))throw Error();const count=await save(data.records);showRecords();notify('新增 '+count+' 局，重复记录已跳过')}catch{notify('请选择本模拟器导出的统计备份 JSON 文件')}e.target.value=''};
+$('upload').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ e.target.value='';
+ if(/\.csv$/i.test(f.name)){notify('CSV 只供查看。请回到原浏览器，点击「导出全部 JSON」。');return}
+ try{const data=JSON.parse(await f.text());if(data.format!=='wanfanju-v3'||!Array.isArray(data.records)||!data.records.every(Stats.valid))throw Error();const count=await save(data.records);showRecords();notify('新增 '+count+' 局，重复记录已跳过')}catch{notify('请选择「导出全部 JSON」「导出筛选结果 JSON」「导出本局 JSON」或旧版统计备份文件')}e.target.value=''};
 $('batchBtn').onclick=()=>{
  modal('批量模拟','<form class="form" id="batchForm"><label>对阵方式<select id="method"><option value="swap">指定两种风格，同布局互换先后手</option><option value="single">指定两种风格，固定先后手</option><option value="league">七种风格循环赛，每个布局 42 局</option></select></label><div class="row" id="teams">'+[0,1].map(i=>'<label>玩家 '+AB(i)+'<select id="team'+i+'">'+visibleStyles(cfg.styles[i]==='human'?(i?'guard':'rush'):cfg.styles[i],true)+'</select></label>').join('')+'</div><div class="row">'+seedField(cfg.seed)+input('boards','连续布局数',3,1,50)+'</div>'+thinkField()+'<p>从起始编号依次增加。相同布局和风格的模拟可重复，重复运行会另记一局。AI 时间只影响时长估算。</p><button id="goBatch" class="primary"></button></form>');
  const refresh=()=>{const league=$('method').value==='league';$('teams').hidden=league;$('boards').max=league?5:50;if(league&&+$('boards').value>5)$('boards').value=5;$('goBatch').textContent='模拟 '+({single:1,swap:2,league:42}[$('method').value]*+$('boards').value)+' 局'};
